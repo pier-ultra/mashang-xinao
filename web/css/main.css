@@ -444,3 +444,37 @@ body {
 }
 .welcome-more a { color: var(--accent); cursor: pointer; }
 .welcome-more a:hover { text-decoration: underline; }
+
+/* ---------- 手机端自适应：窄屏改为上下堆叠，整页可滚动 ---------- */
+
+@media (max-width: 720px) {
+	body { overflow: auto; }   /* 桌面版锁死视口，手机版允许整页滚动 */
+
+	/* 顶栏允许换行成多行 */
+	.toolbar { flex-wrap: wrap; padding: 6px 10px; row-gap: 6px; }
+	.brand { font-size: 16px; }
+	.toolbar-right { margin-left: 0; flex-wrap: wrap; }
+
+	/* 触控目标加大 */
+	.btn { padding: 7px 14px; font-size: 14px; }
+
+	/* 左右分栏 → 上下堆叠，各面板给固定高度 */
+	.workspace { flex-direction: column; }
+	.panel-editor {
+		flex: none;
+		height: 46vh;
+		border-right: none;
+		border-bottom: 1px solid var(--border);
+	}
+	.panel-side { flex: none; min-width: 0; }
+	.panel-side .sub-panel { flex: none; }
+	#stdin { height: 88px; flex: none; }
+	#stdout { height: 160px; flex: none; }
+	#vars-panel { flex: none; max-height: 40vh; overflow: auto; }
+
+	/* 弹层与提示 */
+	#notice-panel { max-height: 60vh; }
+	.result-modal { max-height: 86vh; }
+	.welcome-card { padding: 18px 18px; }
+	#toast { bottom: 72px; max-width: 92vw; }
+}
