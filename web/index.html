@@ -39,7 +39,7 @@
 	<main class="workspace">
 
 		<section class="panel panel-editor">
-			<h2 class="panel-title">源代码</h2>
+			<h2 class="panel-title">源代码 <small id="example-desc"></small></h2>
 			<div id="editor"></div>
 		</section>
 
@@ -68,7 +68,40 @@
 
 	</main>
 
+	<!-- ===== 使用须知：底部常驻栏 + 展开面板（默认折叠） ===== -->
+	<div id="notice-bar" title="点击展开 / 收起">
+		<span class="notice-title">使用须知</span>
+		<span class="notice-sub" id="notice-toggle">支持范围 · 三本教程 · 获取方式 ▼</span>
+	</div>
+	<div id="notice-panel" hidden>
+		<div class="notice-card">
+			<div class="notice-h">这个试跑器是干什么的？</div>
+			<div class="notice-p">给刚开始学 C++ 的孩子用的。不用装软件、不用配环境，粘段代码、点运行，立刻看到结果——先让孩子觉得"我居然能写程序"，比讲一百遍语法有用。</div>
+			<div class="notice-p">它适合：想先试试水、看看孩子感不感兴趣的家庭。</div>
+
+			<div class="notice-h">能跑什么，不能跑什么</div>
+			<div class="notice-p">✅ 能跑：变量、加减乘除、if 判断、for/while 循环、函数、数组、排序，还有 cout 输出、cin 输入——入门该用的基本都在。</div>
+			<div class="notice-p">❌ 跑不了：string 字符串类型、类与对象、复杂模板。遇到这几样会报错，这不是你写错了，是这个轻量工具不支持。</div>
+			<div class="notice-p">⚠️ 想写完整的 C++、用上 string 和类？那要装一个本地编辑器，推荐「小熊猫 C++」（免费、中文、一步安装）。</div>
+			<div class="notice-p">一句话：这里用来"试"，真要系统学，往下看。</div>
+
+			<div class="notice-h">想系统学？三本一套的教程</div>
+			<div class="notice-book">📘《生活里的 C++ 入门》——30 课</div>
+			<div class="notice-p">从买铅笔找零、分糖果讲起，把变量、循环、判断这些讲透。不是干巴巴教语法，是让孩子发现"写代码就是把我怎么算的告诉电脑"。适合：完全零基础，小学 4 年级以上。</div>
+			<div class="notice-book">📗《进阶篇 · 数组栈队列》——11 课</div>
+			<div class="notice-p">入门之后学数组、栈、队列这些信奥必考的内容。一个知识点铺开成一片题，学完会做一类题，不是只会一道。</div>
+			<div class="notice-book">📙《练习册 41 题》</div>
+			<div class="notice-p">教程是"讲给你听"，这本是"你自己写"。题目和前两本对应，但只给题、答案放后半本——合上书能独立做出来，才算真学会。每道题的代码都在 g++ 上编译运行验证过，附标准输出，跑完能逐字对答案。</div>
+			<div class="notice-p">三本是一个体系：两本讲、一本练。配套这个试跑器——书上的代码可以直接粘进来跑。</div>
+
+			<div class="notice-h">怎么获取</div>
+			<div class="notice-p">👉 想要这套教程？在微信里搜索公众号「马上信奥」，关注后私信「教程」，就会告诉你获取方式。</div>
+			<div class="notice-p">📱 手机上想直接玩？在微信里搜索小程序「马上小信奥」，同样粘代码、点运行，和这里一模一样。</div>
+		</div>
+	</div>
+
 	<!-- ===== 底部状态栏 ===== -->
+
 	<footer class="statusbar">
 		<span id="status">就绪</span>
 		<span class="status-right">
@@ -97,6 +130,32 @@
 
 	<!-- ===== 轻提示 toast（自动消失） ===== -->
 	<div id="toast" hidden></div>
+
+	<!-- ===== 欢迎指引弹层（进入页面时展示） ===== -->
+	<div id="welcome-mask" hidden>
+		<div class="welcome-card" role="dialog" aria-label="使用指引">
+			<div class="welcome-title">马上小信奥 C++ 试跑器</div>
+			<div class="welcome-sub">不用装任何软件，打开就能写 C++，点一下就能跑。</div>
+
+			<div class="welcome-section">三步跑起来</div>
+			<div class="welcome-step"><span class="step-num">1</span><span class="step-text">点开右上角「示例代码」下拉框，选一个题目，代码自动填好</span></div>
+			<div class="welcome-step"><span class="step-num">2</span><span class="step-text">点「▶ 运行」</span></div>
+			<div class="welcome-step"><span class="step-num">3</span><span class="step-text">结果就出现在眼前 ✔</span></div>
+
+			<div class="welcome-tips">
+				<div class="welcome-tip">想自己写？直接在左边编辑区改代码，点「运行」就行。</div>
+				<div class="welcome-tip">要用 cin 输入？把数字填在右边「标准输入」框里，用空格或换行隔开。</div>
+			</div>
+
+			<div class="welcome-contact">
+				<span>📱 手机上也能玩：微信小程序「马上小信奥」</span>
+				<span>📖 全套入门教程：公众号「马上信奥」回复「教程」</span>
+			</div>
+
+			<button id="welcome-start" class="btn btn-primary welcome-btn">开始玩</button>
+			<div class="welcome-more">进阶玩法和完整说明 → <a id="welcome-more-link">底部「使用须知」</a></div>
+		</div>
+	</div>
 
 	<!-- JSCPP 解释器（MIT）：负责把 C++ 翻译执行 -->
 	<script src="dist/JSCPP.es5.min.js"></script>
