@@ -448,18 +448,24 @@ body {
 /* ---------- 手机端自适应：窄屏改为上下堆叠，整页可滚动 ---------- */
 
 @media (max-width: 720px) {
-	body { overflow: auto; }   /* 桌面版锁死视口，手机版允许整页滚动 */
+	/* 手机版改为文档原生滚动：html/body 不再锁 100% 高度，
+	   避免任何"内部滚动容器"在手机 WebView 上的兼容问题 */
+	html, body { height: auto; }
+	body { overflow: visible; }
 
-	/* 顶栏允许换行成多行 */
-	.toolbar { flex-wrap: wrap; padding: 6px 10px; row-gap: 6px; }
+	/* 顶栏允许换行成多行；不再参与 flex 压缩 */
+	.toolbar { flex: none; flex-wrap: wrap; padding: 6px 10px; row-gap: 6px; }
 	.brand { font-size: 16px; }
 	.toolbar-right { margin-left: 0; flex-wrap: wrap; }
 
 	/* 触控目标加大 */
 	.btn { padding: 7px 14px; font-size: 14px; }
 
-	/* 左右分栏 → 上下堆叠，各面板给固定高度 */
-	.workspace { flex-direction: column; }
+	/* 左右分栏 → 上下堆叠。
+	   关键：workspace 桌面版是 flex:1（basis 0），内容超高时会被压成细条，
+	   溢出的子面板会画到后面"使用须知"等带背景的兄弟元素之下，视觉上被盖住。
+	   这里改为 flex:none，高度由内容撑开 */
+	.workspace { flex: none; flex-direction: column; }
 	.panel-editor {
 		flex: none;
 		height: 46vh;
