@@ -453,22 +453,35 @@ body {
 	html, body { height: auto; }
 	body { overflow: visible; }
 
-	/* 顶栏允许换行成多行；不再参与 flex 压缩 */
-	.toolbar { flex: none; flex-wrap: wrap; padding: 6px 10px; row-gap: 6px; }
-	.brand { font-size: 16px; }
+	/* 顶栏紧凑化：控制第一屏高度，让输入/输出一屏可见 */
+	.toolbar { flex: none; flex-wrap: wrap; padding: 4px 10px; row-gap: 4px; gap: 8px; }
+	.brand { font-size: 15px; margin-right: 0; }
+	.brand small { display: none; }
 	.toolbar-right { margin-left: 0; flex-wrap: wrap; }
 
-	/* 触控目标加大 */
-	.btn { padding: 7px 14px; font-size: 14px; }
+	/* 按钮：够点但不再撑高顶栏 */
+	.btn { padding: 5px 10px; font-size: 13px; }
+
+	/* 调试按钮组（下一步/继续/停止）平时折叠，点「🐞 调试」后才展开，
+	   避免 3 个按钮把顶栏挤成三四行 */
+	#debug-group { display: none; }
+	body.debugging #debug-group { display: flex; }
+
+	/* 示例下拉框：选中长示例名后 option 会把它撑到 200px+，
+	   直接把顶栏挤成三行，限宽让它和其余按钮收进两行 */
+	#example-select { max-width: 120px; }
+	.toolbar-group { gap: 4px; }
 
 	/* 左右分栏 → 上下堆叠。
 	   关键：workspace 桌面版是 flex:1（basis 0），内容超高时会被压成细条，
 	   溢出的子面板会画到后面"使用须知"等带背景的兄弟元素之下，视觉上被盖住。
-	   这里改为 flex:none，高度由内容撑开 */
+	   这里改为 flex:none，高度由内容撑开。
+	   编辑器压到 30vh：保证顶栏+编辑器+输入+输出加起来不超过一屏，
+	   "使用须知"自然排在输出正下方，下滑才能看到 */
 	.workspace { flex: none; flex-direction: column; }
 	.panel-editor {
 		flex: none;
-		height: 46vh;
+		height: 30vh;
 		border-right: none;
 		border-bottom: 1px solid var(--border);
 	}

@@ -197,6 +197,8 @@
 		btnRun.disabled = btnDebug.disabled = on;
 		editor.setReadOnly(on);
 		varsPanel.hidden = !on;
+		// 手机端靠这个 class 折叠/展开顶栏的调试按钮组，控制顶栏高度
+		document.body.classList.toggle("debugging", on);
 	}
 
 	// 刷新“当前行高亮 + 变量表”
